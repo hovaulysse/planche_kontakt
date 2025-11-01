@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planche Kontakt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+
+    <script>
+      window.APP_SUB_PATH = {{ app_sub_path | tojson }};
+    </script>
+    
+    <style>
+        body, html, button, a, select, input[type="file"], #drop-zone {
+            cursor: url("{{ url_for('static', filename='curseur.cur') }}"), auto !important;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header class="main-header">
+        <h1>PLANCHE KONTAKT</h1>
+    </header>
+    
+    <main>
+        <form id="contact-form">
+            <section class="module">
+                <h2>1. Images</h2>
+                <div class="module-content">
+                    <div id="drop-zone">
+                        <p>Glissez-déposez vos images ici ou <strong>cliquez pour sélectionner</strong>.</p>
+                        <input type="file" id="file-input" name="images" multiple accept="image/*,.jpg,.jpeg,.png,.gif">
+                    </div>
+                    
+                    <p class="help-text">Les réfs ayant plusieurs images (ex: 'ref_typo_1.jpg', 'ref_typo_2.jpg') seront automatiquement groupées sous la légende 'ref_typo'.</p>
+
+                    <div id="file-list-container">
+                        <strong>Fichiers en attente :</strong>
+                        <ul id="file-list">
+                            <li>Aucun fichier.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module">
+                <h2>2. Mise en page & Police</h2>
+                <div class="module-content form-grid">
+                    <div>
+                        <label for="pageSize">Taille de page :</label>
+                        <select id="pageSize" name="pageSize">
+                            <option value="A5">A5</option>
+                            <option value="A4" selected>A4</option>
+                            <option value="A3">A3</option>
+                            <option value="custom">Personnalisé</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="orientation">Orientation :</label>
+                        <select id="orientation" name="orientation">
+                            <option value="portrait" selected>Portrait</option>
+                            <option value="landscape">Paysage</option>
+                        </select>
+                    </div>
+                    <div id="custom-size-wrapper" class="hidden">
+                        <label>Dimensions (mm) :</label>
+                        <input type="number" name="customWidth" placeholder="Largeur (ex: 210)">
+                        <input type="number" name="customHeight" placeholder="Hauteur (ex: 297)">
+                    </div>
+                    <div>
+                        <label for="margin">Marge (mm) :</label>
+                        <input type="number" id="margin" name="margin" value="15" min="0">
+                    </div>
+                    <div>
+                        <label for="spacing_h">Écart H (mm) :</label>
+                        <input type="number" id="spacing_h" name="spacing_h" value="5" min="0">
+                    </div>
+                    <div>
+                        <label for="spacing_v">Écart V (mm) :</label>
+                        <input type="number" id="spacing_v" name="spacing_v" value="5" min="0">
+                    </div>
+                     <div class="font-upload-wrapper">
+                        <label for="font-file-input">Police de légende (optionnel) :</label>
+                        <input type="file" id="font-file-input" name="font_file" accept=".ttf, .otf">
+                        <span id="font-file-name" class="file-name-display">Défaut: CabinetGrotesk-Extrabold.otf</span>
+                    </div>
+                    <div>
+                        <label for="fontSize">Taille police (px) :</label>
+                        <input type="number" id="fontSize" name="fontSize" value="30" min="1">
+                    </div>
+                </div>
+            </section>
+            
+            <section class="module">
+                <h2>3. Paramètres d'Image</h2>
+                <div class="module-content form-grid">
+                    <div>
+                        <label for="img_height">Hauteur des images (mm) :</label>
+                        <input type="number" id="img_height" name="img_height" value="50" min="5">
+                    </div>
+                </div>
+                </section>
+
+            <button type="submit" id="submit-btn" class="button-primary">Générer la Planche</button>
+            <div id="status-message"></div>
+
+        </form>
+        
+        <div id="preview-container" class="hidden">
+            <section class="module">
+                <h2>Prévisualisation (Page 1)</h2>
+                <div class="module-content">
+                    <img id="preview-image" src="" alt="Prévisualisation de la planche contact">
+                    <a href="#" id="download-link" class="button-primary">Télécharger le PDF Final</a>
+                </div>
+            </section>
+        </div>
+        
+    </main>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
