@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    # Construit l'image à partir du Dockerfile dans ce dossier
+    build: .
+    # Nom de l'image
+    image: planche-kontakt-app
+    # Nom du conteneur
+    container_name: plankontakt
+    # Toujours redémarrer en cas de crash
+    restart: always
+    # Lier le port 5001 de l'hôte au port 5000 du conteneur
+    ports:
+      - "127.0.0.1:5001:5000"
+    # C'est ici qu'on passe le préfixe de l'URL à app.py
+    environment:
+      - APP_SUB_PATH=/planche-kontakt
+    # S'assurer que les dossiers 'uploads' et 'output' sont persistants
+    volumes:
+      - ./uploads:/app/uploads
+      - ./output:/app/output
